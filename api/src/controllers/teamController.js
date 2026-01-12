@@ -1,4 +1,4 @@
-import Team from '../models/Team.js';
+import  { Team }  from '../models/index.js';
 
 const getAllTeams = async (req, res) => {
   const teams = await Team.findAll();
@@ -40,4 +40,30 @@ const deleteTeam = async (req, res) => {
   res.json({ message: 'Équipe supprimée avec succès' }); 
 };
 
-export { getAllTeams, getOneTeamById, createTeam, updateTeam, deleteTeam };
+const addPokemonToTeam = async (req, res) => {
+  const idTeam = req.params.id;
+  const idPokemon = req.body.pokemon_id
+  const team = await Team.findByPk(idTeam);
+  await team.addPokemon(idPokemon);
+  res.json({ message: 'Pokemon ajouté avec succée' });
+
+}
+
+const deletePokemonFromTeam = async ( req, res) => {
+  const idTeam = req.params.id;
+  const idPokemon = req.params.pokemonId;
+  const team = await Team.findByPk(idTeam); 
+  await team.removePokemon(idPokemon)
+  
+  res.json({ message: 'Pokemon supprimé avec succée' });
+}
+
+export { getAllTeams,
+         getOneTeamById,
+         createTeam,
+         updateTeam, 
+         deleteTeam, 
+         addPokemonToTeam, 
+         deletePokemonFromTeam
+        
+        };
