@@ -15,5 +15,11 @@ const getOneTeamById = async (req, res) => {
 
 }
 
+const createTeam = async (req, res) => {
+    const { name, description } = req.body;
+    const newTeam = await Team.create({ name, description}); 
+    res.json(newTeam);
+  }
 
-export { getAllTeams, getOneTeamById };
+
+export { getAllTeams, getOneTeamById, createTeam };
