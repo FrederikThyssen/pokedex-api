@@ -11,7 +11,7 @@ const sequelize = new Sequelize(
     dialect: 'postgres',
     define: {
       freezeTableName: true,
-      timestamps: true,
+      timestamps: false,
       underscored: true,
     },
   }
