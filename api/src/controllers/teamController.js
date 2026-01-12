@@ -4,6 +4,16 @@ const getAllTeams = async (req, res) => {
   const teams = await Team.findAll();
   res.json(teams);
 
-};
+}
 
-export { getAllTeams };
+const getOneTeamById = async (req, res) => {
+    const id = req.params.id;
+
+    
+    const team = await Team.findByPk(id);
+    res.json(team);
+
+}
+
+
+export { getAllTeams, getOneTeamById };
