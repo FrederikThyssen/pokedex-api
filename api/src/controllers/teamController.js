@@ -32,6 +32,12 @@ const createTeam = async (req, res) => {
   
   res.json({ message: 'Équipe modifiée avec succès' });       
 };
+const deleteTeam = async (req, res) => {
+  const id = req.params.id;
+  await Team.destroy({
+    where: { id:id }
+  }); 
+  res.json({ message: 'Équipe supprimée avec succès' }); 
+};
 
-
-export { getAllTeams, getOneTeamById, createTeam, updateTeam };
+export { getAllTeams, getOneTeamById, createTeam, updateTeam, deleteTeam };
