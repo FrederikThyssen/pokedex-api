@@ -21,5 +21,17 @@ const createTeam = async (req, res) => {
     res.json(newTeam);
   }
 
+  const updateTeam = async (req, res) => {
+  const id = req.params.id;
+  const { name, description } = req.body;
 
-export { getAllTeams, getOneTeamById, createTeam };
+  await Team.update(
+    { name, description },  
+    { where: { id } }
+  );
+  
+  res.json({ message: 'Équipe modifiée avec succès' });       
+};
+
+
+export { getAllTeams, getOneTeamById, createTeam, updateTeam };
