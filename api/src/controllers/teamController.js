@@ -1,11 +1,9 @@
-// Pour l'instant, on simule des données
-const getAllTeams = (req, res) => {
-  const fakeTeams = [
-    { id: 1, name: 'Team Rocket', description: 'Méchants' },
-    { id: 2, name: 'Team Plasma', description: 'Autres méchants' }
-  ];
-  
-  res.json(fakeTeams);
+import Team from '../models/Team.js';
+
+const getAllTeams = async (req, res) => {
+  const teams = await Team.findAll();
+  res.json(teams);
+
 };
 
 export { getAllTeams };
