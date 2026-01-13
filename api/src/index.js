@@ -3,6 +3,7 @@ import express from 'express';
 import teamRoutes from './routes/teamRoutes.js';
 import pokemonRoutes from './routes/pokemonRoutes.js';
 import typeRoutes from './routes/typeRoutes.js';
+import authRoutes from './routes/authRoutes.js'
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,6 +20,7 @@ app.get('/', (req, res) => {
 app.use('/teams', teamRoutes);
 app.use('/pokemons', pokemonRoutes);
 app.use('/types', typeRoutes);
+app.use('/auth', authRoutes)
 
 app.listen(PORT, () => {
   console.log(`🚀 Serveur démarré sur http://localhost:${PORT}`);

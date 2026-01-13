@@ -1,5 +1,7 @@
 import jwt from 'jsonwebtoken';
-import { signup, login } from '../controllers/authController.js';
+import argon2 from 'argon2';
+import { User } from '../models/index.js';
+
 
 const signup = async (req, res) => {
     // Récupérer les données du formulaire

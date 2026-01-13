@@ -2,6 +2,7 @@ import sequelize from '../database/sequelize-client.js';
 import Pokemon from './Pokemon.js';
 import Type from './Type.js';
 import Team from './Team.js';
+import User from'./User.js';
 
 
 
@@ -35,4 +36,4 @@ Pokemon.belongsToMany(Type, {
 }); 
 
 
-export { sequelize, Pokemon, Type, Team };
+export { sequelize, Pokemon, Type, Team, User };
