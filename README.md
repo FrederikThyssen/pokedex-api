@@ -1,68 +1,101 @@
-# SB09 - Projet Pokédex
+# Pokédex API
 
-Bienvenue sur ce projet Pokédex ! 👋
+API REST pour gérer un Pokédex avec système d'équipes de Pokémons.
 
-Ta mission de cette semaine est de mettre en place un Pokédex. Pour ceux qui ne connaissent pas, un Pokédex est une encyclopédie virtuelle recensant tous les Pokémons du jeu.
+Projet réalisé pendant ma formation de développeur web chez O'clock (semaine 12).
 
-Mais ça ne s'arrête pas là ! Tu devras également mettre en place un système d'équipes de Pokémons. Les utilisateurs pourront créer des équipes, y ajouter des Pokémons, les renommer, les supprimer, etc. 😁
+## Le projet
 
-Tu auras aussi quelques bonus à ta disposition si tu souhaites continuer à te challenger. 💪
+J'ai développé une API qui permet de :
+- Consulter les 151 Pokémons de la 1ère génération avec leurs stats
+- Voir les différents types (Feu, Eau, Plante, etc.) et leurs Pokémons
+- Créer et gérer ses équipes de Pokémons
+- S'inscrire et se connecter pour protéger ses équipes
 
-Le but de cette semaine est de pratiquer :
+Chaque utilisateur peut créer ses propres équipes et y ajouter jusqu'à 6 Pokémons. Les équipes sont privées : on ne peut modifier que ses propres équipes.
 
-- La création d'une API REST
-- La consommation de cette API depuis un client API (RestClient ou Postman)
+## Technologies
 
-Maintenant que le contexte est posé, attention à bien lire toutes les consignes ci-dessous et prendre des notes de ton côté si tu l'estimes nécessaire. 📝
+- Node.js + Express pour le serveur
+- PostgreSQL pour la base de données
+- Sequelize comme ORM
+- JWT pour l'authentification
+- Argon2 pour le hashage des mots de passe
+- Joi pour valider les données
 
-## Organisation
+## Installation
+```bash
+# Cloner le repo
+git clone [ton-repo]
+cd pokedex-api
 
-On te donne 4 jours pour réaliser ce projet et on t'a mis une [roadmap dans le dossier docs](./docs/roadmap.md) pour t'aider à t'organiser. 🗺️
+# Installer les dépendances
+npm install
 
-Chaque jour à 16h tu recevras un mardkown pour te débloquer et atteindre la version minimale du projet.
+# Créer la base de données
+createdb pokedex
+psql -d pokedex -f data/sqlVersion/create_tables.sql
+psql -d pokedex -f data/sqlVersion/seeding_tables.sql
 
-Au 4ème jour, on te fournira notre correction pour que tu puisses comparer avec ta réalisation et modifier/continuer ton projet si tu le souhaites 🚀
+# Configurer .env
+cp .env.example .env
+# Puis éditer .env avec tes identifiants
 
-## Conception (optionnel)
+# Lancer le serveur
+npm run dev
+```
 
-Non obligatoire mais si tu veux travailler [MCD](https://kourou.oclock.io/ressources/fiche-recap/mcd-modele-conceptuel-de-donnees/), [MLD](https://kourou.oclock.io/ressources/fiche-recap/mld/), on ne peut que t'encourager à le faire. 👍
+L'API tourne sur http://localhost:3000
 
-Cela te sera certainement très utile pour le titre professionnel notamment et de toute façon pour ton métier de développeur. C'est quand même mieux de savoir concevoir une base de données 🤓
+## Variables d'environnement
 
-### Conseils de conception
+Créer un fichier `.env` à la racine avec :
+```
+PORT=3000
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=pokedex
+DB_USER=admin_pokedex
+DB_PASSWORD=ton_mot_de_passe
+JWT_SECRET=ton_secret_complexe_ici
+```
 
-Pour le [MCD](https://kourou.oclock.io/ressources/fiche-recap/mcd-modele-conceptuel-de-donnees/), fais bien attention au sens des cardinalités, ne fais pas apparaitre les ids, attention à avoir des verbes qui ont du sens et qui ne se répètent pas.
+## Endpoints principaux
 
-Pour le MLD, tu as les [règles ici](https://kourou.oclock.io/ressources/fiche-recap/mld/).
+**Pokémons**
+- `GET /pokemons` - Liste tous les Pokémons
+- `GET /pokemons/:id` - Détails d'un Pokémon
 
-## Infos et aides pour le projet
+**Types**
+- `GET /types` - Liste tous les types
+- `GET /types/:id/pokemons` - Pokémons d'un type
 
-On t'a mis un dossier `docs` avec quelques fichiers te donnant des informations sur le projet.
+**Authentification**
+- `POST /auth/signup` - Inscription
+- `POST /auth/login` - Connexion (renvoie un token)
 
-- [roadmap.md](./docs/roadmap.md) qui contient les attendus du projet sous forme de user-stories.
-- [installation.md](./docs/installation.md) qui contient une courte série d'instructions pour lancer le projet.
+**Équipes** (requiert authentification)
+- `GET /teams` - Liste des équipes
+- `POST /teams` - Créer une équipe
+- `PATCH /teams/:id` - Modifier son équipe
+- `DELETE /teams/:id` - Supprimer son équipe
+- `POST /teams/:id/pokemons` - Ajouter un Pokémon
+- `DELETE /teams/:id/pokemons/:pokemonId` - Retirer un Pokémon
 
-## Structure du projet
+## Ce que j'ai approfondi
 
-On t'a déjà créé un dossier api où tu trouveras les requêtes pour initaliser une base de données PostgreSQL.
+- Structurer une API complète en architecture MVC
+- Gérer les relations Many-to-Many avec Sequelize (équipes ↔ pokémons, pokémons ↔ types)
+- Mettre en place un système d'autorisations basé sur la propriété des ressources
+- Sécuriser une API avec JWT et validation des entrées
+- Gérer les erreurs de manière centralisée avec un middleware dédié
 
-Concernant la base de donnée, voici ce que tu pourrais avoir en version SQL, **mais on te demande de la créer directement via les Models Sequelize et la synchronisation avec `sequelize.sync()`** :
+## Améliorations possibles
 
-- [create_tables.sql](./api/data/sqlVersion/create_tables.sql) : le fichier de création des tables.
-- [seeding_tables.sql](./api/data/sqlVersion/seeding_tables.sql) : le fichier de seeding des tables.
+- Ajouter un système de votes pour les Pokémons
+- Permettre de comparer deux Pokémons
+- Ajouter la recherche par nom
+- Documenter l'API avec Swagger
 
-> _Tips: pour la partie seeding à adapter, n'oublie pas que tu as tes amis les IAs pour t'aider à générer le script. 🤖_
 
-Bon, si tu bloques avec la génération via Sequelize, rien ne t'empêche d'utiliser ces deux scripts quand même et de bien faire la liaison avec tes Models.
-
-## Besoin d'aide technique ?
-
-Je n'ai qu'une seule chose à te dire : **ISSUE** ! 🚨
-
-Je ne te montre pas le chemin, depuis le temps .. tu le connais 😏
-
-## Le mot de la fin
-
-Voilà, je crois que tu as tout ce qu'il faut pour te lancer, amuse-toi bien et n'oublie pas de faire des commits et push régulièrement, sinon tu risques de faire comme le concepteur de ce challenge qui a la facheuse tendance de ne pas pusher assez souvent ou alors au milieu d'une feature, et c'est dommage parce que la dernière fois, il a oublié de commiter les numéros du loto de la semaine prochaine justement, qui sont
-
-_[TODO finir ce readme]_
+GitHub [FrederikThyssen](https://github.com/FrederikThyssen) - Formation CDA O'clock 2025-2026
