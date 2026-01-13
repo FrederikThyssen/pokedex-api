@@ -1,4 +1,6 @@
 import  { Team }  from '../models/index.js';
+import Joi from 'joi';
+import { StatusCodes } from 'http-status-codes';
 
 const getAllTeams = async (req, res) => {
   const teams = await Team.findAll();
@@ -15,13 +17,35 @@ const getOneTeamById = async (req, res) => {
 
 }
 
-const createTeam = async (req, res) => {
+const createTeam = async (req, res) => { 
+  const schema = Joi.object({
+    name: Joi.string().min(3).required(),
+    description: Joi.string().allow('', null).optional()
+  });
+
+  const { error } = schema.validate(req.body);
+  if (error) {
+    return res.status(StatusCodes.BAD_REQUEST).json({ 
+      message: error.details[0].message 
+    });
+  }
     const { name, description } = req.body;
     const newTeam = await Team.create({ name, description}); 
     res.json(newTeam);
   }
 
   const updateTeam = async (req, res) => {
+    const schema = Joi.object({
+    name: Joi.string().min(3).optional(),
+    description: Joi.string().allow('', null).optional()
+  });
+
+  const { error } = schema.validate(req.body);
+  if (error) {
+    return res.status(StatusCodes.BAD_REQUEST).json({ 
+      message: error.details[0].message 
+    });
+  }
   const id = req.params.id;
   const { name, description } = req.body;
 
