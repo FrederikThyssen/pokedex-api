@@ -35,5 +35,10 @@ Pokemon.belongsToMany(Type, {
   as: 'types'
 }); 
 
+Team.belongsTo(User, {
+  foreignKey: 'user_id',
+  as: 'owner'
+});
+
 
 export { sequelize, Pokemon, Type, Team, User };
