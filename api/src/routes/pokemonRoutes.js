@@ -1,9 +1,10 @@
 import express from 'express';
-import { getAllPokemons } from '../controllers/pokemonController.js';
+import { getAllPokemons, getOnePokemonById } from '../controllers/pokemonController.js';
 
 const router = express.Router();
 
-// Route GET /teams
+
 router.get('/', getAllPokemons);
+router.get('/:id', getOnePokemonById)
 
 export default router;
