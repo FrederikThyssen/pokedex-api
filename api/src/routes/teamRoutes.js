@@ -1,5 +1,5 @@
 import express from 'express';
-
+import authMiddleware from '../middlewares/auth.js';
 import { getAllTeams,
          getOneTeamById, 
          createTeam,
@@ -13,11 +13,11 @@ const router = express.Router();
 
 router.get('/', getAllTeams);
 router.get('/:id', getOneTeamById);
-router.post('/', createTeam);
-router.post('/:id/pokemons', addPokemonToTeam);
-router.patch('/:id', updateTeam);
-router.delete('/:id', deleteTeam);
-router.delete('/:id/pokemons/:pokemonId', deletePokemonFromTeam);
+router.post('/', authMiddleware, createTeam);
+router.post('/:id/pokemons',authMiddleware, addPokemonToTeam);
+router.patch('/:id',authMiddleware, updateTeam);
+router.delete('/:id',authMiddleware, deleteTeam);
+router.delete('/:id/pokemons/:pokemonId',authMiddleware, deletePokemonFromTeam);
 
 
 export default router;
