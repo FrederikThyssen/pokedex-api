@@ -2,7 +2,7 @@
 
 API REST pour gérer un Pokédex avec système d'équipes de Pokémons.
 
-Projet réalisé pendant ma formation de développeur web chez O'clock (semaine 12).
+Projet réalisé pendant ma formation de développeur web chez O'clock (semaine 16).
 
 ## Le projet
 
