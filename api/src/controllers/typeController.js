@@ -14,7 +14,7 @@ const getOneTypeById = async (req, res) => {
 const getPokemonsByType = async (req, res) => {
     const id = req.params.id;
     const pokemonType = await Type.findByPk(id, { 
-        include: Pokemon
+        include: { model: Pokemon, as: 'pokemons'}
     });
     res.json(pokemonType);
 }

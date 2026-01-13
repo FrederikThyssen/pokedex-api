@@ -19,4 +19,20 @@ Pokemon.belongsToMany(Team, {
   as: 'teams'
 });
 
+Type.belongsToMany(Pokemon, {
+  through: 'pokemon_type',
+  foreignKey: 'type_id', 
+  otherKey: 'pokemon_id',
+  as: 'pokemons'
+
+});
+
+Pokemon.belongsToMany(Type, {
+  through: 'pokemon_type',
+  foreignKey: 'pokemon_id',
+  otherKey: 'type_id',
+  as: 'types'
+}); 
+
+
 export { sequelize, Pokemon, Type, Team };

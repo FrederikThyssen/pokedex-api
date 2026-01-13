@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import teamRoutes from './routes/teamRoutes.js';
 import pokemonRoutes from './routes/pokemonRoutes.js';
+import typeRoutes from './routes/typeRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,6 +18,7 @@ app.get('/', (req, res) => {
 
 app.use('/teams', teamRoutes);
 app.use('/pokemons', pokemonRoutes);
+app.use('/types', typeRoutes);
 
 app.listen(PORT, () => {
   console.log(`🚀 Serveur démarré sur http://localhost:${PORT}`);
