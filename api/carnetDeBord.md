@@ -99,7 +99,8 @@ La 2ème route doit être /:id pour récupérer un Pokémon spécifique.
 
 
 ## Jour 2
-
+Etant un peu perdu hier, j'au voulu revoir le CRUD basique et ensuite ajouté la complxité avec la gestion d'erreur status codes, joi et surtout les try catch
+du coup j'ai fini mes controllers aujourdhui et ajouter l'authentification. maintenant il me reste plus qu'a modifer tous mes controller avec des try catch ca me prends pas mal de temps mais j'avais besoin de revoir les bases.
 
 
 
