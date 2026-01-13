@@ -1,10 +1,24 @@
 import jwt from 'jsonwebtoken';
 import argon2 from 'argon2';
+import Joi from 'joi';
+import { StatusCodes } from 'http-status-codes';
 import { User } from '../models/index.js';
 
 
-const signup = async (req, res) => {
-    // Récupérer les données du formulaire
+
+const signup = async (req, res) => { 
+  const schema = Joi.object({
+    username: Joi.string().min(3).required(),
+    email: Joi.string().email().required(),
+    password: Joi.string().min(6).required()
+  });
+  const { error } = schema.validate(req.body);
+  if (error) {
+    return res.status(StatusCodes.BAD_REQUEST).json({ 
+      message: error.details[0].message 
+    });
+  }
+   // Récupérer les données du formulaire
   const { username, email, password } = req.body;
    // Hasher le mot de passe
   const hashedPassword = await argon2.hash(password);
@@ -20,7 +34,20 @@ const signup = async (req, res) => {
 
 
 
+
 const login = async (req, res) => {
+  
+  const schema = Joi.object({
+    email: Joi.string().email().required(),
+    password: Joi.string().required()
+  });
+
+  const { error } = schema.validate(req.body);
+  if (error) {
+    return res.status(StatusCodes.BAD_REQUEST).json({ 
+      message: error.details[0].message 
+    });
+  }
   // Récupérer email, password
   const { email, password } = req.body;
   
