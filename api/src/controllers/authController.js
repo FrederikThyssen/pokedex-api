@@ -1,3 +1,6 @@
+import jwt from 'jsonwebtoken';
+import { signup, login } from '../controllers/authController.js';
+
 const signup = async (req, res) => {
     // Récupérer les données du formulaire
   const { username, email, password } = req.body;
@@ -13,4 +16,29 @@ const signup = async (req, res) => {
   res.json({ message: 'Utilisateur créé avec succès' });  
 };
 
-export { signup };
+
+
+const login = async (req, res) => {
+  // Récupérer email, password
+  const { email, password } = req.body;
+  
+  //  Trouver l'user par email : User.findOne({ where: { email } })
+  const user = await User.findOne({ where: {email}});
+
+  //  Si user n'existe pas → erreur
+  if (!user) {
+    return res.status(404).json({ message: 'Utilisateur non trouvé' });
+  }
+  //  Vérifier password : await argon2.verify(user.password, password)
+    const checkPassword = await argon2.verify(user.password, password);
+  //  Si password incorrect → erreur
+  if (!checkPassword) {
+    return res.status(401).json({ message: 'Mot de passe incorrect' });
+  }
+  // Créer le token : jwt.sign({ userId: user.id }, process.env.JWT_SECRET)
+  const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET);
+  //  Renvoyer le token
+  res.json({ token });
+};
+
+export { signup, login };
