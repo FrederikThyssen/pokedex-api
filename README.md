@@ -22,6 +22,7 @@ Chaque utilisateur peut créer ses propres équipes et y ajouter jusqu'à 6 Pok�
 - JWT pour l'authentification
 - Argon2 pour le hashage des mots de passe
 - Joi pour valider les données
+- Swagger pour la documentation interactive
 
 ## Installation
 ```bash
